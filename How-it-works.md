@@ -4,7 +4,7 @@ The shape of the system, in short. The full description is one document, complet
 ## The parts
 
 ```mermaid
-flowchart LR
+flowchart TB
     Browser["Browser<br/>React 19 SPA"]
     BFF["BFF<br/>ASP.NET Core + YARP"]
     API["API<br/>ASP.NET Core"]
