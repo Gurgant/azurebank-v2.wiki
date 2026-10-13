@@ -5,7 +5,7 @@ A claim counts here when something checks it on every pull request. This page sa
 
 - `main` requires a pull request, permits squash only, and has no bypass list. <!-- src: docs/engineering-practices.md:214-215 -->
 - `main` takes a merge only when the nine required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:126-127 -->
-- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:182-184 -->
+- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:183-185 -->
 
 ## The jobs
 
@@ -23,7 +23,7 @@ The README lists them. <!-- src: README.md:129-138 -->
 | Infrastructure | The deployment templates compile and lint clean, the tests of the deployment script and of the PowerShell scripts, a lint of the workflows <!-- src: README.md:138 --> |
 
 - CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:140 -->
-- More jobs run on every pull request and are not among the checks a merge requires. One counts how much of the hand-written code the tests run, and fails under a floor. <!-- src: README.md:142-146 -->
+- More jobs run on every pull request and are not among the checks a merge requires. One counts how much of the hand-written code the tests run, and fails under a floor. <!-- src: README.md:142-147 -->
 - The browser tests run in Chromium only. <!-- src: docs/adr/0032-real-stack-layers-in-ci.md:65 -->
 - No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:230-231 -->
 
@@ -41,7 +41,7 @@ The frontend tests once checked everything against a mock of the API, and the mo
 - Never apply an automated fix without checking it. <!-- src: docs/engineering-practices.md:183-185 -->
 - No green without runnable proof. <!-- src: docs/engineering-practices.md:186-187 -->
 - A contract change ships as two pull requests: the backend with the regenerated contract, then the UI. <!-- src: docs/engineering-practices.md:218-219 -->
-- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:288-290 -->
+- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:297-299 -->
 
 ## Read next
 

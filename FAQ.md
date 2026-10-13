@@ -7,11 +7,11 @@ No. It is a solo portfolio project, deployed only as a public demo with invented
 
 ## Did one person build it?
 
-One engineer did. I am the project's architect and sole engineer: I designed the system, wrote part of the code myself and direct the AI coding agents that write the rest. The project has no outside contributors. The project started in 2025; this repository is its second version, rebuilt and extended from July 2026. The design documents and the earlier history are kept in private repositories. More: [About this repository](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#about-this-repository). <!-- src: README.md:6-8; docs/engineering-practices.md:3-4; README.md:186-187 -->
+One engineer did. I am the project's architect and sole engineer: I designed the system, wrote part of the code myself and direct the AI coding agents that write the rest. The project has no outside contributors. The project started in 2025; this repository is its second version, rebuilt and extended from July 2026. The design documents and the earlier history are kept in private repositories. More: [About this repository](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#about-this-repository). <!-- src: README.md:6-8; docs/engineering-practices.md:3-4; README.md:187-188 -->
 
 ## How does a change reach `main`?
 
-Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. The AI review does not start by itself: it is asked for on each pull request. An automated suggestion is never applied blindly: each one is checked against the current code first. `main` requires a pull request, permits squash only, and has no bypass list. More: [Merging](https://github.com/Gurgant/azurebank-v2/blob/main/docs/engineering-practices.md#merging). <!-- src: README.md:182-183; docs/architecture/overview.md:236-237; docs/engineering-practices.md:183-185; docs/engineering-practices.md:214-215 -->
+Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. The AI review does not start by itself: it is asked for on each pull request. An automated suggestion is never applied blindly: each one is checked against the current code first. `main` requires a pull request, permits squash only, and has no bypass list. More: [Merging](https://github.com/Gurgant/azurebank-v2/blob/main/docs/engineering-practices.md#merging). <!-- src: README.md:183-184; docs/architecture/overview.md:236-237; docs/engineering-practices.md:183-185; docs/engineering-practices.md:214-215 -->
 
 ## What is the hardest problem in it?
 
@@ -31,11 +31,11 @@ The API generates the contract, and a backend test fails when the committed file
 
 ## What does the project not do?
 
-Passwords are hashed with PBKDF2-HMAC-SHA512 at 100,000 iterations, below the 220,000 that OWASP recommends for that function. The audit chain cannot detect rows deleted from its end. The notice owed when a PIN is enrolled or changed is recorded, and nothing sends it. An idempotency key lives 24 hours: a retry later than that moves money twice. Colour contrast is left to the UI/UX phase. More: [Status and known limits](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#status-and-known-limits). <!-- src: SECURITY.md:14-18; docs/deferred/README.md:19-20; docs/deferred/README.md:23-25; docs/adr/0009-idempotency-monetary-operations.md:17-19; docs/adr/0009-idempotency-monetary-operations.md:67; README.md:174-176 -->
+Passwords are hashed with PBKDF2-HMAC-SHA512 at 100,000 iterations, below the 220,000 that OWASP recommends for that function. The audit chain cannot detect rows deleted from its end. The notice owed when a PIN is enrolled or changed is recorded, and nothing sends it. An idempotency key lives 24 hours: a retry later than that moves money twice. Colour contrast is left to the UI/UX phase. More: [Status and known limits](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#status-and-known-limits). <!-- src: SECURITY.md:14-18; docs/deferred/README.md:19-20; docs/deferred/README.md:23-25; docs/adr/0009-idempotency-monetary-operations.md:17-19; docs/adr/0009-idempotency-monetary-operations.md:67; README.md:175-177 -->
 
 ## Why is the first page slow, and what does it cost to run?
 
-The demo is one small replica on Azure Container Apps that sleeps when idle. Measured on 2026-10-06, after it had gone to sleep: 27 seconds until the first page arrived, then 6 seconds for the first sign-in. Awake, a sign-in took 0.6 seconds. A second cold start, on another day, took 24.6 seconds. The database costs $0.161 a day. More: [On Azure](https://github.com/Gurgant/azurebank-v2/wiki/On-Azure). <!-- src: README.md:162-168; infra/README.md:26 -->
+The demo is one small replica on Azure Container Apps that sleeps when idle. Measured on 2026-10-06, after it had gone to sleep: 27 seconds until the first page arrived, then 6 seconds for the first sign-in. Awake, a sign-in took 0.6 seconds. A second cold start, on another day, took 24.6 seconds. The database costs $0.161 a day. More: [On Azure](https://github.com/Gurgant/azurebank-v2/wiki/On-Azure). <!-- src: README.md:163-169; infra/README.md:26 -->
 
 ## What went wrong along the way, and what changed?
 
