@@ -10,7 +10,7 @@ Most steps name the rule behind them and where that rule is written.
 
 ## The walk
 
-1. **Get a copy.** On the entry page press **Open the live demo**. On the sign-in page that opens, press **Try the demo**. You get a private copy with two accounts, Main Savings with €12,450.00 and Checking with €2,300.00, two months of history and two contacts you can pay. The PIN is 123456, and the page shows it. <!-- src: site/index.html:167; site/index.html:545-548; README.md:107-110 -->
+1. **Get a copy.** On the entry page press **Open the live demo**. On the sign-in page that opens, press **Try the demo**. You get a private copy with two accounts, Main Savings with €12,450.00 and Checking with €2,300.00, two months of history and two contacts you can pay. The PIN is 123456, and the page shows it. <!-- src: site/index.html:167; site/index.html:599-602; README.md:107-110 -->
 2. **Pay a contact.** Open **Transfer**. Type the handle of a contact, without the at-sign, and press **Verify**: your contacts are named in the panel on the home page. Type an amount, press **Review Transfer**, then **Continue**, then type the PIN. <!-- src: docs/testing/try-the-demo.md:174-184 -->
 
    *The rule behind it:* one PIN entry authorises one payment. The authorisation is bound to the account, the amount and the payee, is valid two minutes and is spent once. See [ADR-0042](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0042-a-transfer-authorisation-is-bound-and-spent-once.md). <!-- src: README.md:53-54 -->

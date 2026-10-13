@@ -3,9 +3,9 @@ A claim counts here when something checks it on every pull request. This page sa
 
 ## What a change must pass
 
-- `main` requires a pull request, permits squash only, and has no bypass list. <!-- src: docs/engineering-practices.md:214-215 -->
+- `main` requires a pull request, permits squash only, and has no bypass list. <!-- src: docs/engineering-practices.md:216-217 -->
 - `main` takes a merge only when the nine required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:126-127 -->
-- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:183-185 -->
+- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:184-186 -->
 
 ## The jobs
 
@@ -40,8 +40,8 @@ The frontend tests once checked everything against a mock of the API, and the mo
 - Never dismiss a finding to make a number look good. <!-- src: docs/engineering-practices.md:181-182 -->
 - Never apply an automated fix without checking it. <!-- src: docs/engineering-practices.md:183-185 -->
 - No green without runnable proof. <!-- src: docs/engineering-practices.md:186-187 -->
-- A contract change ships as two pull requests: the backend with the regenerated contract, then the UI. <!-- src: docs/engineering-practices.md:218-219 -->
-- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:297-299 -->
+- A contract change ships as two pull requests: the backend with the regenerated contract, then the UI. <!-- src: docs/engineering-practices.md:223-224 -->
+- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:303-305 -->
 
 ## Read next
 
