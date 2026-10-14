@@ -3,13 +3,13 @@ How AzureBank came to be, and three things I do from day one now.
 
 ## How it started
 
-It started in 2025 as a technical assessment for a .NET role: a small banking application with an API and a web front end. <!-- src: README.md:188 -->
+It started in 2025 as a technical assessment for a .NET role: a small banking application with an API and a web front end. <!-- src: README.md:190 -->
 
 I wanted to take it beyond the brief. While researching the architecture, I came across the backend-for-frontend (BFF) pattern and decided to use it to keep access tokens on the server, out of the browser. For a banking project, I treated that as a security priority. I did not finish the BFF integration before the deadline. The first version worked, but the BFF was disabled and the web app called the API directly.
 
-In July 2026, I returned to finish what I had started, this time in public: one pull request at a time, key design decisions documented, and tests passing before each merge. <!-- src: README.md:188-189 -->
+In July 2026, I returned to finish what I had started, this time in public: one pull request at a time, key design decisions documented, and tests passing before each merge. <!-- src: README.md:190-191 -->
 
-Today, all browser access to the API goes through the BFF, access tokens stay on the server, and the application is live on Azure. <!-- src: SECURITY.md:86-88; README.md:164-166 -->
+Today, all browser access to the API goes through the BFF, access tokens stay on the server, and the application is live on Azure. <!-- src: SECURITY.md:86-88; README.md:166-168 -->
 
 ## Why a BFF
 
@@ -19,14 +19,14 @@ A script that runs in the page could still send requests while the page is open.
 ## What changed from July 2026
 
 The copy I restarted from had no protection against a payment sent twice, no limit on PIN attempts, no audit trail and no deployment. <!-- src: docs/adr/0009-idempotency-monetary-operations.md:10-11; docs/adr/0010-pin-attempt-limiting.md:8-13; docs/adr/0044-the-audit-trail-is-append-only-and-chained.md:8-10; docs/adr/0061-the-demo-is-deployed-to-azure-container-apps-with-no-database-password.md:8 -->
-I brought the code into one public repository and rebuilt it there, [one pull request at a time](https://github.com/Gurgant/azurebank-v2/pulls?q=is%3Apr+is%3Amerged), with tests and written decisions. <!-- src: README.md:184-189 -->
+I brought the code into one public repository and rebuilt it there, [one pull request at a time](https://github.com/Gurgant/azurebank-v2/pulls?q=is%3Apr+is%3Amerged), with tests and written decisions. <!-- src: README.md:186-191 -->
 
 - A payment is applied at most once per key. <!-- src: README.md:40-44 -->
 - One PIN entry authorises one payment.
 - The API accepts no caller but the BFF.
 - Security events go to a hash-chained table that can be verified.
 - The frontend is tested against the contract the API generates, with the real stack running in CI.
-- Since 2026-10-06 the app runs on Azure as a live demo, with no database password. <!-- src: README.md:164-166 -->
+- Since 2026-10-06 the app runs on Azure as a live demo, with no database password. <!-- src: README.md:166-168 -->
 
 ## Three things I do from day one now
 
@@ -44,6 +44,6 @@ I brought the code into one public repository and rebuilt it there, [one pull re
 
 ## What comes next
 
-The visual design is not final: an interface redesign is planned. <!-- src: README.md:177 -->
+The visual design is not final: an interface redesign is planned. <!-- src: README.md:179 -->
 
 Back to [Home](https://github.com/Gurgant/azurebank-v2/wiki).

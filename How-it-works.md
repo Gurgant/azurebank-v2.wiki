@@ -1,5 +1,5 @@
 <!-- Sources: files of Gurgant/azurebank-v2, branch main. A number is followed by its source. -->
-The shape of the system, in short. The full description is one document, complete on its own: [How AzureBank works](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md). <!-- src: README.md:154 -->
+The shape of the system, in short. The full description is one document, complete on its own: [How AzureBank works](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md). <!-- src: README.md:156 -->
 
 ## The parts
 
@@ -37,7 +37,7 @@ The app in the browser never receives, stores or sends a JWT. Its requests are a
 | **One PIN entry authorises one payment**<br>Read: [A second factor](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md#a-second-factor-that-is-actually-a-second-factor) | The authorisation is bound to the account, the amount and, for a transfer, the payee, is valid two minutes and is spent once. Three wrong PINs in a row lock the PIN for 15 minutes. <!-- src: README.md:53-55 --> |
 | **An audit trail that can be checked**<br>Read: [A tamper-evident record](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md#a-tamper-evident-record-of-what-happened) | Security events go to an append-only, hash-chained table. A tool in the repository walks the chain: it is run by hand, on no schedule, and it does not detect rows cut from the end of the table. <!-- src: README.md:59-61 --> |
 | **The frontend is held to the API's contract**<br>Read: [Three claims about the contract](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md#three-claims-about-the-contract-and-which-are-proven) | The committed contract is what the API generates, and one contract suite runs against the mock and the real stack. <!-- src: README.md:63-64 --> |
-| **One trace per request**<br>Read: [Keeping the two halves honest](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md#keeping-the-two-halves-honest) | A request through the BFF is one trace down to SQL, and every error carries its trace id. Traces leave the process only when a collector's address is set in its environment, and the template of the deployed demo sets none. What its containers print goes to a log workspace kept 30 days. <!-- src: README.md:69-70; docs/adr/0016-observability-three-pillars.md:28-29; docs/adr/0061-the-demo-is-deployed-to-azure-container-apps-with-no-database-password.md:27-28 --> |
+| **One trace per request**<br>Read: [Keeping the two halves honest](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md#keeping-the-two-halves-honest) | A request through the BFF is one trace down to SQL, and every error carries its trace id. Traces leave the process only when a collector's address is set in its environment, and the template of the deployed demo sets none. What its containers print goes to a log workspace kept 30 days. <!-- src: README.md:69-70; docs/adr/0016-observability-three-pillars.md:34-35; docs/adr/0061-the-demo-is-deployed-to-azure-container-apps-with-no-database-password.md:27-28 --> |
 
 ## Rules about money
 
@@ -49,5 +49,5 @@ The app in the browser never receives, stores or sends a JWT. Its requests are a
 
 - The tools in each layer: [Stack](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#stack).
 - The API itself: [the generated contract](https://github.com/Gurgant/azurebank-v2/blob/main/docs/api/openapiv1.json) and [its guide](https://github.com/Gurgant/azurebank-v2/blob/main/docs/api/README.md). The contract is generated from the API and never edited by hand. <!-- src: docs/api/README.md:3-4 -->
-- The security posture in one place, with what is not done: [SECURITY.md](https://github.com/Gurgant/azurebank-v2/blob/main/SECURITY.md). <!-- src: README.md:158 -->
+- The security posture in one place, with what is not done: [SECURITY.md](https://github.com/Gurgant/azurebank-v2/blob/main/SECURITY.md). <!-- src: README.md:160 -->
 - Next page: [Decisions](https://github.com/Gurgant/azurebank-v2/wiki/Decisions).

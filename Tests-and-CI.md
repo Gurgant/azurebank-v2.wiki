@@ -4,28 +4,28 @@ A claim counts here when something checks it on every pull request. This page sa
 ## What a change must pass
 
 - `main` requires a pull request, permits squash only, and has no bypass list. <!-- src: docs/engineering-practices.md:216-217 -->
-- `main` takes a merge only when the nine required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:126-127 -->
-- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:184-186 -->
+- `main` takes a merge only when the nine required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:128-129 -->
+- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:186-188 -->
 
 ## The jobs
 
-The README lists them. <!-- src: README.md:129-138 -->
+The README lists them. <!-- src: README.md:131-140 -->
 
 | Job | What it checks |
 |---|---|
-| Backend build + tests | Formatting, a Release build with warnings as errors, a migration for every model change, the API's and the BFF's test suites <!-- src: README.md:131 --> |
-| Backend concurrency proofs | Idempotency, balances and the audit chain under concurrent requests on a real SQL Server <!-- src: README.md:132 --> |
-| Frontend build | Lint, formatting, the generated types against the committed contract, the unit tests, the contract suite against the mock <!-- src: README.md:133 --> |
-| Frontend tests (two checks, one per time zone) | The unit tests again under two time zones that disagree about "today" <!-- src: README.md:134 --> |
-| Real-stack layers | The contract suite, the data layer and Playwright with axe, against the real BFF, API and SQL Server <!-- src: README.md:135 --> |
-| Runtime conformance | Schemathesis against the running API <!-- src: README.md:136 --> |
-| Contract tests (the check is named Bruno collection) | The Bruno collection against the running API <!-- src: README.md:137 --> |
-| Infrastructure | The deployment templates compile and lint clean, the tests of the deployment script and of the PowerShell scripts, a lint of the workflows <!-- src: README.md:138 --> |
+| Backend build + tests | Formatting, a Release build with warnings as errors, a migration for every model change, the API's and the BFF's test suites <!-- src: README.md:133 --> |
+| Backend concurrency proofs | Idempotency, balances and the audit chain under concurrent requests on a real SQL Server <!-- src: README.md:134 --> |
+| Frontend build | Lint, formatting, the generated types against the committed contract, the unit tests, the contract suite against the mock <!-- src: README.md:135 --> |
+| Frontend tests (two checks, one per time zone) | The unit tests again under two time zones that disagree about "today" <!-- src: README.md:136 --> |
+| Real-stack layers | The contract suite, the data layer and Playwright with axe, against the real BFF, API and SQL Server <!-- src: README.md:137 --> |
+| Runtime conformance | Schemathesis against the running API <!-- src: README.md:138 --> |
+| Contract tests (the check is named Bruno collection) | The Bruno collection against the running API <!-- src: README.md:139 --> |
+| Infrastructure | The deployment templates compile and lint clean, the tests of the deployment script and of the PowerShell scripts, a lint of the workflows <!-- src: README.md:140 --> |
 
-- CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:140 -->
-- More jobs run on every pull request and are not among the checks a merge requires. One counts how much of the hand-written code the tests run, and fails under a floor. <!-- src: README.md:142-147 -->
+- CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:142 -->
+- More jobs run on every pull request and are not among the checks a merge requires. One counts how much of the hand-written code the tests run, and fails under a floor. <!-- src: README.md:144-149 -->
 - The browser tests run in Chromium only. <!-- src: docs/adr/0032-real-stack-layers-in-ci.md:65 -->
-- No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:230-231 -->
+- No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:232-233 -->
 
 ## Why the real backend is in CI
 
@@ -40,8 +40,8 @@ The frontend tests once checked everything against a mock of the API, and the mo
 - Never dismiss a finding to make a number look good. <!-- src: docs/engineering-practices.md:181-182 -->
 - Never apply an automated fix without checking it. <!-- src: docs/engineering-practices.md:183-185 -->
 - No green without runnable proof. <!-- src: docs/engineering-practices.md:186-187 -->
-- A contract change ships as two pull requests: the backend with the regenerated contract, then the UI. <!-- src: docs/engineering-practices.md:223-224 -->
-- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:303-305 -->
+- A contract change ships as two pull requests: the backend with the regenerated contract, then the UI. <!-- src: docs/engineering-practices.md:227-228 -->
+- A test that holds a decision must stay: deleting it reverses the decision. <!-- src: docs/engineering-practices.md:308-310 -->
 
 ## Read next
 
