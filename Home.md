@@ -24,7 +24,7 @@ The interesting part is not the screens. It is what has to stay true because the
 - One PIN entry authorises one payment. <!-- src: README.md:53-54 -->
 - Security events go to an audit trail that can be checked, and its limits are written down. <!-- src: README.md:59-61 -->
 - The frontend is held to the contract that the API generates. <!-- src: README.md:63-65 -->
-- On Azure the database has no password. <!-- src: README.md:166-168 -->
+- On Azure the database has no password. <!-- src: README.md:165-167 -->
 
 ## Choose your path
 
@@ -41,9 +41,9 @@ The interesting part is not the screens. It is what has to stay true because the
 ## Good to know
 
 - Each page here is short and links to the repository for the detail.
-- The decisions are written down: sixty-four records, with the alternatives that were rejected and what is left open, where a record has them. <!-- src: docs/adr/README.md:25; README.md:158 -->
+- The decisions are written down: sixty-four records, with the alternatives that were rejected and what is left open, where a record has them. <!-- src: docs/adr/README.md:25; README.md:157 -->
 - What is not done is written down too: [Status and known limits](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#status-and-known-limits).
 - To run it on your own machine, see [Try it](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#try-it).
-- The code is released under the [MIT License](https://github.com/Gurgant/azurebank-v2/blob/main/LICENSE). <!-- src: README.md:193 -->
+- The code is released under the [MIT License](https://github.com/Gurgant/azurebank-v2/blob/main/LICENSE). <!-- src: README.md:192 -->
 
 Next page: [Quick tour](https://github.com/Gurgant/azurebank-v2/wiki/Quick-tour).

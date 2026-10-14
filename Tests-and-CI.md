@@ -4,12 +4,12 @@ A claim counts here when something checks it on every pull request. This page sa
 ## What a change must pass
 
 - `main` requires a pull request, permits squash only, and has no bypass list. <!-- src: docs/engineering-practices.md:216-217 -->
-- `main` takes a merge only when the nine required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:128-129 -->
-- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:186-188 -->
+- `main` takes a merge only when the eleven required checks have passed and CodeQL reports no error and no security alert rated high or critical. <!-- src: README.md:128-129 -->
+- Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. <!-- src: README.md:185-187 -->
 
 ## The jobs
 
-The README lists them. <!-- src: README.md:131-140 -->
+The README lists them. <!-- src: README.md:131-142 -->
 
 | Job | What it checks |
 |---|---|
@@ -21,9 +21,11 @@ The README lists them. <!-- src: README.md:131-140 -->
 | Runtime conformance | Schemathesis against the running API <!-- src: README.md:138 --> |
 | Contract tests (the check is named Bruno collection) | The Bruno collection against the running API <!-- src: README.md:139 --> |
 | Infrastructure | The deployment templates compile and lint clean, the tests of the deployment script and of the PowerShell scripts, a lint of the workflows <!-- src: README.md:140 --> |
+| Demo suite | The demo's browser suite on the stack a deployment runs, with the two restarts of containers it makes <!-- src: README.md:141 --> |
+| Commit messages | The pull request's commit messages, read for a credit line or a mention <!-- src: README.md:142 --> |
 
-- CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:142 -->
-- More jobs run on every pull request and are not among the checks a merge requires. One counts how much of the hand-written code the tests run, and fails under a floor. <!-- src: README.md:144-149 -->
+- CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:144 -->
+- Three more jobs run on every pull request and are not among the checks a merge requires: the documentation site, built with every link checked, a count of how much of the hand-written code the tests run, which fails under a floor, and a reading of the prose for American spellings. <!-- src: README.md:146-148 -->
 - The browser tests run in Chromium only. <!-- src: docs/adr/0032-real-stack-layers-in-ci.md:65 -->
 - No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:232-233 -->
 

@@ -1,5 +1,5 @@
 <!-- Sources: files of Gurgant/azurebank-v2, branch main. A number is followed by its source. -->
-The shape of the system, in short. The full description is one document, complete on its own: [How AzureBank works](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md). <!-- src: README.md:156 -->
+The shape of the system, in short. The full description is one document, complete on its own: [How AzureBank works](https://github.com/Gurgant/azurebank-v2/blob/main/docs/architecture/overview.md). <!-- src: README.md:155 -->
 
 ## The parts
 
@@ -49,5 +49,5 @@ The app in the browser never receives, stores or sends a JWT. Its requests are a
 
 - The tools in each layer: [Stack](https://github.com/Gurgant/azurebank-v2/blob/main/README.md#stack).
 - The API itself: [the generated contract](https://github.com/Gurgant/azurebank-v2/blob/main/docs/api/openapiv1.json) and [its guide](https://github.com/Gurgant/azurebank-v2/blob/main/docs/api/README.md). The contract is generated from the API and never edited by hand. <!-- src: docs/api/README.md:3-4 -->
-- The security posture in one place, with what is not done: [SECURITY.md](https://github.com/Gurgant/azurebank-v2/blob/main/SECURITY.md). <!-- src: README.md:160 -->
+- The security posture in one place, with what is not done: [SECURITY.md](https://github.com/Gurgant/azurebank-v2/blob/main/SECURITY.md). <!-- src: README.md:159 -->
 - Next page: [Decisions](https://github.com/Gurgant/azurebank-v2/wiki/Decisions).

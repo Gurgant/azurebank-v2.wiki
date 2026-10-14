@@ -1,2 +1,2 @@
 A demo with invented money, not a bank. · Code under the [MIT License](https://github.com/Gurgant/azurebank-v2/blob/main/LICENSE). · Something looks wrong? [Open an issue](https://github.com/Gurgant/azurebank-v2/issues); for a security problem, see [SECURITY.md](https://github.com/Gurgant/azurebank-v2/blob/main/SECURITY.md). · Vladislav Aleshaev: [LinkedIn](https://www.linkedin.com/in/vladislav-aleshaev) · [GitHub](https://github.com/Gurgant)
-<!-- src: SECURITY.md:3-8; README.md:193; docs/testing/try-the-demo.md:467 -->
+<!-- src: SECURITY.md:3-8; README.md:192; docs/testing/try-the-demo.md:467 -->
