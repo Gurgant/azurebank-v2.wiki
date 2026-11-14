@@ -7,7 +7,7 @@ The live demo runs on Azure Container Apps. The runbook says how it is created, 
 - One replica that scales between zero and one. It holds both hosts: the BFF, behind HTTPS, and the API, which listens on the loopback address only. <!-- src: infra/README.md:19 -->
 - Why one replica: the BFF keeps its sessions in memory, so a shared session store has to come before a second replica. What it costs: a deployment that changes the app makes a new revision, which signs every visitor out. <!-- src: docs/adr/0061-the-demo-is-deployed-to-azure-container-apps-with-no-database-password.md:17-18; docs/adr/0001-bff-pattern.md:50-51; infra/README.md:240-241 -->
 - The database is Azure SQL Database on the Basic tier. <!-- src: infra/README.md:18; infra/README.md:26 -->
-- A job runs every four hours. It deletes the demo copies whose time is over and keeps the pool of free copies filled. <!-- src: README.md:111; infra/README.md:20; infra/README.md:292 -->
+- A job runs every four hours. It deletes the demo copies whose time is over and keeps the pool of free copies filled. <!-- src: infra/README.md:20; infra/README.md:292; docs/runbooks/demo-pool.md:21; backend/tools/AzureBank.Seeder/Commands/RecycleCommand.cs:45 -->
 
 ## No database password
 
