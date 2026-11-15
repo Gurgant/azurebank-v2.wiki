@@ -15,7 +15,7 @@ flowchart TB
 ```
 
 <!-- src: README.md:101-111 -->
-- The **browser** runs the React app. It holds a cookie, never the JWT. <!-- src: docs/architecture/overview.md:36 -->
+- The **browser** runs the React app. It holds a cookie, never the JWT. <!-- src: docs/architecture/overview.md:47 -->
 - The **BFF** serves the built app, holds the session and is the API's only client. <!-- src: README.md:115 -->
 - The **API** owns the money rules. <!-- src: README.md:115-116 -->
 - **SQL Server** is the database, reached through EF Core. <!-- src: README.md:106-111 -->
@@ -23,9 +23,9 @@ flowchart TB
 
 ## The one decision everything follows from
 
-The app in the browser never receives, stores or sends a JWT. Its requests are authenticated by an HttpOnly cookie. The BFF keeps the tokens on the server and adds the bearer header itself. <!-- src: docs/architecture/overview.md:42-44 -->
+The app in the browser never receives, stores or sends a JWT. Its requests are authenticated by an HttpOnly cookie. The BFF keeps the tokens on the server and adds the bearer header itself. <!-- src: docs/architecture/overview.md:54-56 -->
 
-- There is no CORS anywhere, because everything is same-origin. <!-- src: docs/architecture/overview.md:55 -->
+- There is no CORS anywhere, because everything is same-origin. <!-- src: docs/architecture/overview.md:67 -->
 - The API refuses a request that does not carry the BFF's service credential, with two exemptions: its health probes and, in Development only, the pages of the API's documentation. <!-- src: SECURITY.md:86-89 -->
 
 ## The guarantees, and where each is written
@@ -41,9 +41,9 @@ The app in the browser never receives, stores or sends a JWT. Its requests are a
 
 ## Rules about money
 
-- One money move is at most €100,000. <!-- src: docs/architecture/overview.md:112; backend/src/AzureBank.Shared/Constants/ValidationRules.cs:107-110 -->
-- Transfers to other people are at most €5,000 in a UTC day, by default. <!-- src: docs/architecture/overview.md:114; docs/testing/try-the-demo.md:468 -->
-- There are no optimistic updates on money: a balance comes from a refetch. <!-- src: docs/architecture/overview.md:105 -->
+- One money move is at most €100,000. <!-- src: docs/architecture/overview.md:126; backend/src/AzureBank.Shared/Constants/ValidationRules.cs:107-110 -->
+- Transfers to other people are at most €5,000 in a UTC day, by default. <!-- src: docs/architecture/overview.md:128; docs/testing/try-the-demo.md:468 -->
+- There are no optimistic updates on money: a balance comes from a refetch. <!-- src: docs/architecture/overview.md:119 -->
 
 ## Read next
 

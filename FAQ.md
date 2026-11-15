@@ -11,11 +11,11 @@ One engineer did. I am the project's architect and sole engineer: I designed the
 
 ## How does a change reach `main`?
 
-Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. The AI review starts by itself or is asked for on each pull request. An automated suggestion is never applied blindly: each one is checked against the current code first. `main` requires a pull request, permits squash only, and has no bypass list. More: [Merging](https://github.com/Gurgant/azurebank-v2/blob/main/docs/engineering-practices.md#merging). <!-- src: README.md:206-207; docs/architecture/overview.md:241-242; docs/engineering-practices.md:186-188; docs/engineering-practices.md:219-220 -->
+Changes go through pull requests gated by CI tests and CodeQL, with AI review, and I merge each one myself. The AI review starts by itself or is asked for on each pull request. An automated suggestion is never applied blindly: each one is checked against the current code first. `main` requires a pull request, permits squash only, and has no bypass list. More: [Merging](https://github.com/Gurgant/azurebank-v2/blob/main/docs/engineering-practices.md#merging). <!-- src: README.md:206-207; docs/architecture/overview.md:255-256; docs/engineering-practices.md:186-188; docs/engineering-practices.md:219-220 -->
 
 ## What is the hardest problem in it?
 
-Applying a payment at most once per key, when the network, the browser and the process can each fail halfway. Every money move carries an idempotency key. The server fingerprints the raw request with a keyed HMAC and claims the key before it acts. The client keeps the key after any failure the server might have seen. It held under 24 concurrent duplicates on a real SQL Server. More: [ADR-0009](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0009-idempotency-monetary-operations.md). <!-- src: docs/architecture/overview.md:74-75; README.md:48-55 -->
+Applying a payment at most once per key, when the network, the browser and the process can each fail halfway. Every money move carries an idempotency key. The server fingerprints the raw request with a keyed HMAC and claims the key before it acts. The client keeps the key after any failure the server might have seen. It held under 24 concurrent duplicates on a real SQL Server. More: [ADR-0009](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0009-idempotency-monetary-operations.md). <!-- src: docs/architecture/overview.md:86-87; README.md:48-55 -->
 
 ## Why does the browser never get the token?
 
@@ -23,11 +23,11 @@ A token kept in the browser can be stolen by a script that gets injected. So the
 
 ## How do I know the claims are true?
 
-Each claim links to the record that decides it, and the payment claim to its proof. Every pull request runs the test suites, concurrency proofs on a real SQL Server, the contract suite against the real stack, Schemathesis against the running API, and Playwright with axe. `main` takes a merge only when the eleven required checks have passed. What was not measured is marked. More: [Tests and CI](https://github.com/Gurgant/azurebank-v2/wiki/Tests-and-CI). <!-- src: README.md:48-86; README.md:149-163; infra/README.md:301-309; docs/testing/try-the-demo.md:7-9 -->
+Each claim links to the record that decides it, and the payment claim to its proof. Every pull request runs the test suites, concurrency proofs on a real SQL Server, the contract suite against the real stack, Schemathesis against the running API, and Playwright with axe. `main` takes a merge only when the eleven required checks have passed. What was not measured is marked. More: [Tests and CI](https://github.com/Gurgant/azurebank-v2/wiki/Tests-and-CI). <!-- src: README.md:48-86; README.md:149-163; infra/README.md:321-329; docs/testing/try-the-demo.md:7-9 -->
 
 ## How do the frontend and the backend stay in agreement?
 
-The API generates the contract, and a backend test fails when the committed file differs from what the code generates. The frontend's types and validators are generated from that file, and CI fails on any difference. One contract suite runs against both the mock and the real backend. Schemathesis drives the running API and fails on a response the contract does not declare. More: [ADR-0053](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0053-the-committed-contract-is-what-the-api-generates.md). <!-- src: docs/architecture/overview.md:219-226; docs/architecture/overview.md:199-200 -->
+The API generates the contract, and a backend test fails when the committed file differs from what the code generates. The frontend's types and validators are generated from that file, and CI fails on any difference. One contract suite runs against both the mock and the real backend. Schemathesis drives the running API and fails on a response the contract does not declare. More: [ADR-0053](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0053-the-committed-contract-is-what-the-api-generates.md). <!-- src: docs/architecture/overview.md:233-240; docs/architecture/overview.md:213-214 -->
 
 ## What does the project not do?
 

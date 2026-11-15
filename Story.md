@@ -14,7 +14,7 @@ Today, all browser access to the API goes through the BFF, access tokens stay on
 ## Why a BFF
 
 A single-page app that holds a JWT keeps it where a script can read it. The BFF signs in for the browser, keeps the token on the server and gives the browser a cookie that scripts cannot read: there is no token to steal. The price is one more service and one more network step. See [ADR-0001](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/0001-bff-pattern.md). <!-- src: docs/adr/0001-bff-pattern.md:8-10; docs/adr/0001-bff-pattern.md:22-25; docs/adr/0001-bff-pattern.md:47-48 -->
-A script that runs in the page could still send requests while the page is open. It finds no token to take away, and nothing in the session authorises a payment: one PIN entry authorises one payment. <!-- src: docs/architecture/overview.md:42-46; docs/architecture/overview.md:130 -->
+A script that runs in the page could still send requests while the page is open. It finds no token to take away, and nothing in the session authorises a payment: one PIN entry authorises one payment. <!-- src: docs/architecture/overview.md:54-58; docs/architecture/overview.md:144 -->
 
 ## What changed from July 2026
 
@@ -39,7 +39,7 @@ I brought the code into one public repository and rebuilt it there, [one pull re
 ## Dates you can check
 
 - Every decision record carries its date in its first lines, and the index lists the records by theme: [Decisions](https://github.com/Gurgant/azurebank-v2/blob/main/docs/adr/README.md#by-theme).
-- When a record changed after it was accepted, its first lines name the dates, and the earlier wording is in the git history. <!-- src: docs/adr/README.md:137-138 -->
+- When a record changed after it was accepted, its first lines name the dates, and the earlier wording is in the git history. <!-- src: docs/adr/README.md:138-139 -->
 - What I chose not to build, and why: [Deferred](https://github.com/Gurgant/azurebank-v2/blob/main/docs/deferred/README.md).
 
 Back to [Home](https://github.com/Gurgant/azurebank-v2/wiki).

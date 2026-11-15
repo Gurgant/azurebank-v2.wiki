@@ -27,7 +27,7 @@ The README lists them. <!-- src: README.md:152-163 -->
 - CodeQL analyses the C#, the TypeScript and the workflows on every pull request. <!-- src: README.md:165 -->
 - Three more jobs run on every pull request and are not among the checks a merge requires: the documentation site, built with every link checked, a count of how much of the hand-written code the tests run, which fails under a floor, and a reading of the prose for American spellings. <!-- src: README.md:167-169 -->
 - The browser tests run in Chromium only. <!-- src: docs/adr/0032-real-stack-layers-in-ci.md:65 -->
-- No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:235-236 -->
+- No test count is written here, on purpose: a number in prose goes stale within days. The runs are the source: [CI runs](https://github.com/Gurgant/azurebank-v2/actions/workflows/ci.yml). <!-- src: docs/architecture/overview.md:249-250 -->
 
 ## Why the real backend is in CI
 
